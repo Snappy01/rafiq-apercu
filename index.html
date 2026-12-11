@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rafiq Omra : votre programme d'omra, jour par jour</title>
+<meta name="description" content="Rafiq prépare votre programme d'omra jour par jour, réglé sur les heures de prière. Ce n'est pas une agence : vous réservez vous-même, sans commission. Écrivez-lui.">
+<meta name="theme-color" content="#F8F9F5">
+<link rel="canonical" href="https://rafiqomra.fr/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafiqomra.fr/">
+<meta property="og:title" content="Rafiq Omra : votre programme d'omra, jour par jour">
+<meta property="og:description" content="Un programme réglé sur les heures de prière. Pas une agence, aucune commission.">
+<meta property="og:image" content="https://rafiqomra.fr/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Markazi+Text:wght@400;500&display=swap">
+<link rel="preload" as="image" href="media/foule-poster.webp">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero entree" id="entree">
+ <div class="entree-fixe">
+ <div class="entree-contenu">
+  <div class="hero-barre">
+    <a class="brand" href="#" aria-label="Rafiq Omra, accueil">
+      <span class="brand-ar" lang="ar" dir="rtl" aria-hidden="true">رفيق</span>
+      <span class="brand-fr">Rafiq Omra</span>
+    </a>
+    <a class="quiet-link" href="/espace/">Mon espace</a>
+  </div>
+
+  <div class="hero-grille">
+    <div class="hero-texte">
+      <h1>Vous partez en omra. Rafiq prépare vos journées.</h1>
+      <p class="hero-sub">Un programme jour par jour, réglé sur les heures de prière. Vous réservez vous-même, sans commission.</p>
+      <div class="hero-cta">
+        <a class="btn" id="cta-hero" href="#lettre-form">Écrire à Rafiq</a>
+        <p class="hero-note">Réponse par e-mail, sous 3 jours maximum.</p>
+      </div>
+    </div>
+
+    <figure class="hero-fenetre">
+      <div class="alcove"><div class="arche" id="repere">
+        <video muted loop playsinline autoplay preload="metadata" poster="media/foule-poster.webp" aria-label="La foule des pèlerins tourne autour de la Kaaba, à la tombée du jour" data-play="view">
+          <!-- Vidéo : Pexels n° 35098658, par Earth Photart, licence Pexels (usage libre, sans attribution obligatoire) -->
+          <source src="media/foule.mp4" type="video/mp4">
+        </video>
+      </div></div>
+      <figcaption>Le tawaf, à la tombée du jour.</figcaption>
+    </figure>
+  </div>
+ </div>
+
+  <!-- Scènes 1 et 2 : la fenêtre s'ouvre, puis le défilement fait tourner le tawaf.
+       Ces calques ne s'affichent que si scene.js démarre (animations autorisées). -->
+  <div class="toile" id="toile" aria-hidden="true" hidden>
+    <canvas id="toile-canvas"></canvas>
+    <div class="toile-voile" id="toile-voile"></div>
+    <div class="toile-aube" id="toile-aube"></div>
+  </div>
+  <div class="recit" id="recit" hidden>
+    <p class="recit-ligne" data-de="0.31" data-a="0.50">Le tawaf. Sept tours autour de la Kaaba.</p>
+    <p class="recit-ligne" data-de="0.53" data-a="0.72">Vous, vous n'aurez qu'à y être.</p>
+    <p class="recit-ligne" data-de="0.75" data-a="0.965">Le reste, Rafiq l'a préparé.</p>
+  </div>
+  <div class="tours" id="tours" aria-hidden="true" hidden>
+    <svg viewBox="0 0 48 48" width="48" height="48" focusable="false">
+      <circle class="tours-piste" cx="24" cy="24" r="19"/>
+      <rect class="tours-kaaba" x="19.5" y="19.5" width="9" height="9"/>
+      <circle class="tours-point" id="tours-point" cx="24" cy="5" r="3.2"/>
+    </svg>
+    <span id="tours-n">Tour 1 sur 7</span>
+  </div>
+ </div>
+</header>
+
+<main>
+
+  <!-- Scène 3 : la journée passe de Fajr à Isha. Sans journee.js, c'est une simple rangée de cinq fenêtres. -->
+  <section class="prieres" id="prieres">
+   <div class="jour-fixe"><div class="jour-cadre">
+    <div class="wrap prieres-tete">
+      <h2>Cinq prières, et tout s'organise autour.</h2>
+      <p class="section-sub">Rafiq compose chacune de vos journées entre Fajr et Isha.</p>
+    </div>
+    <ol class="arcade" aria-label="Une journée d'omra, de Fajr à Isha">
+      <li class="priere">
+        <div class="arche"><img src="media/fajr-s.webp" srcset="media/fajr-s.webp 1000w, media/fajr.webp 1800w" sizes="(min-width:900px) 40vw, 130vw" alt="Minarets de la Mosquée sacrée dans la lumière d'avant l'aube" loading="lazy" style="object-position:66% 50%"></div>
+        <div class="priere-texte">
+          <p class="priere-ar" lang="ar" dir="rtl" aria-hidden="true">الفجر</p>
+          <h3>Fajr</h3>
+          <p class="priere-lieu">La Mecque, avant l'aube</p>
+          <p class="priere-dit">Vos journées se règlent sur les heures de prière.</p>
+        </div>
+      </li>
+      <li class="priere">
+        <div class="arche"><img src="media/dhuhr-s.webp" srcset="media/dhuhr-s.webp 1000w, media/dhuhr.webp 1800w" sizes="(min-width:900px) 40vw, 130vw" alt="La mosquée de Quba, blanche sous le soleil de midi" loading="lazy" style="object-position:17% 50%"></div>
+        <div class="priere-texte">
+          <p class="priere-ar" lang="ar" dir="rtl" aria-hidden="true">الظهر</p>
+          <h3>Dhuhr</h3>
+          <p class="priere-lieu">Médine, mosquée de Quba</p>
+          <p class="priere-dit">Quba et les visites de Médine, dans le bon ordre.</p>
+        </div>
+      </li>
+      <li class="priere">
+        <div class="arche"><img src="media/asr-s.webp" srcset="media/asr-s.webp 750w, media/asr.webp 1200w" sizes="(min-width:900px) 20vw, 64vw" alt="La porte Al-Fath de la Mosquée sacrée, en marbre gris et blanc" loading="lazy" style="object-position:35% 60%"></div>
+        <div class="priere-texte">
+          <p class="priere-ar" lang="ar" dir="rtl" aria-hidden="true">العصر</p>
+          <h3>Asr</h3>
+          <p class="priere-lieu">La Mecque, porte Al-Fath</p>
+          <p class="priere-dit">Quelle porte prendre, où se placer.</p>
+        </div>
+      </li>
+      <li class="priere">
+        <div class="arche"><img src="media/maghrib-s.webp" srcset="media/maghrib-s.webp 825w, media/maghrib.webp 1350w" sizes="(min-width:900px) 20vw, 64vw" alt="Coucher de soleil sur l'esplanade de la mosquée du Prophète, sous les grands parasols" loading="lazy" style="object-position:50% 40%"></div>
+        <div class="priere-texte">
+          <p class="priere-ar" lang="ar" dir="rtl" aria-hidden="true">المغرب</p>
+          <h3>Maghrib</h3>
+          <p class="priere-lieu">Médine, au coucher du soleil</p>
+          <p class="priere-dit">Le dîner est déjà trouvé, près de votre hôtel.</p>
+        </div>
+      </li>
+      <li class="priere">
+        <div class="arche"><img src="media/kaaba-s.webp" srcset="media/kaaba-s.webp 1000w, media/kaaba.webp 1800w" sizes="(min-width:900px) 40vw, 130vw" alt="La Kaaba illuminée, la nuit" loading="lazy" style="object-position:50% 50%"></div>
+        <div class="priere-texte">
+          <p class="priere-ar" lang="ar" dir="rtl" aria-hidden="true">العشاء</p>
+          <h3>Isha</h3>
+          <p class="priere-lieu">La Mecque, la nuit</p>
+          <p class="priere-dit">Demain est déjà prêt.</p>
+        </div>
+      </li>
+    </ol>
+    <svg class="soleil" id="soleil" aria-hidden="true" focusable="false" hidden>
+      <path class="soleil-piste" id="soleil-piste"/><path class="soleil-trace" id="soleil-trace"/>
+      <circle class="soleil-halo" id="soleil-halo" r="15"/><circle class="soleil-astre" id="soleil-astre" r="6.5"/>
+    </svg>
+   </div></div>
+  </section>
+
+  <section class="exemple" id="exemple">
+    <div class="wrap exemple-grid">
+      <div class="exemple-texte">
+        <h2>Un premier jour, par exemple</h2>
+        <p class="section-sub">Arrivée à Médine, jour 1 d'un séjour de 7 jours à deux.</p>
+        <ol class="jour">
+          <li><span class="jour-h">09:30</span><div><h3>Vol Paris – Médine</h3><p>Enregistrement 3 h avant. Passeport, visa et réservation d'hôtel à portée de main.</p></div></li>
+          <li><span class="jour-h">16:00</span><div><h3>De l'aéroport à l'hôtel</h3><p>Environ 30 minutes, 60 à 80 SAR. Uber et Careem à la sortie, ou le chauffeur de confiance de Rafiq.</p></div></li>
+          <li><span class="jour-h">17:00</span><div><h3>Installation à l'hôtel</h3><p>Rafiq vous indique la porte de la mosquée la plus proche, et le chemin à pied.</p></div></li>
+          <li><span class="jour-h">Maghrib</span><div><h3>Première prière à la mosquée du Prophète ﷺ</h3><p>Quelle porte prendre, où se placer, où laisser ses chaussures.</p></div></li>
+          <li><span class="jour-h">Isha</span><div><h3>Dîner près de l'hôtel</h3><p>Trois adresses selon votre budget, à moins de 10 minutes à pied.</p></div></li>
+          <li><span class="jour-h">Le soir</span><div><h3>Réserver la Rawdah</h3><p>Sur l'application officielle Nusuk. Rafiq vous conseille quel créneau viser.</p></div></li>
+        </ol>
+      </div>
+      <figure class="exemple-photo">
+        <div class="arche"><img src="media/nabawi-s.webp" srcset="media/nabawi-s.webp 750w, media/nabawi.webp 1275w" sizes="(min-width:900px) 30vw, 80vw" alt="La mosquée du Prophète illuminée, à la tombée de la nuit" loading="lazy"></div>
+        <figcaption>La mosquée du Prophète ﷺ, à Médine.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="offre" id="offre">
+    <div class="wrap offre-grid">
+      <div class="offre-dit">
+        <h2>Deux formules, selon ce que vous avez déjà réservé.</h2>
+        <p>Rafiq vous conseille et prépare votre programme. Vous réservez vous-même, par les liens directs vers les sites officiels.</p>
+      </div>
+
+      <div class="formules">
+        <div class="formule">
+          <div class="formule-quoi">
+            <h3>Programme</h3>
+            <p>Vos vols et vos hôtels sont réservés. Rafiq prépare vos journées, de l'arrivée au départ : visites, restaurants, transports sur place, chauffeurs de confiance.</p>
+          </div>
+          <p class="prix"><span class="prix-now">19 €</span> <s aria-label="au lieu de 29 euros">29 €</s></p>
+        </div>
+        <div class="formule">
+          <div class="formule-quoi">
+            <h3>Voyage complet</h3>
+            <p>Rien n'est encore réservé. Le programme, plus la recherche de vols selon vos dates et votre budget, et un comparatif de 2 à 3 hôtels à Médine et à La Mecque.</p>
+          </div>
+          <p class="prix"><span class="prix-now">29 €</span> <s aria-label="au lieu de 39 euros">39 €</s></p>
+        </div>
+        <p class="formules-note">Prix de lancement. Programme envoyé sous 3 jours maximum.</p>
+      </div>
+    </div>
+  </section>
+
+  <figure class="hadith" id="hadith">
+    <p class="hadith-ar" lang="ar" dir="rtl">«العُمْرَةُ إِلَى العُمْرَةِ كَفَّارَةٌ لِمَا بَيْنَهُمَا، وَالحَجُّ المَبْرُورُ لَيْسَ لَهُ جَزَاءٌ إِلَّا الجَنَّةُ»</p>
+    <blockquote>« Une omra jusqu'à la omra suivante est une expiation pour ce qui est entre elles, et le Hajj accepté n'a d'autre récompense que le Paradis. »</blockquote>
+    <figcaption>Le Prophète ﷺ, rapporté par Al-Bukhari (1773) et Muslim (1349)</figcaption>
+  </figure>
+
+  <!-- Scène 4 : la caméra longe la Kaaba au rythme du défilement, trois phrases passent. Puis la lettre glisse par-dessus.
+       Sans promesse.js, c'est la vidéo avec les trois phrases, suivie de la lettre. -->
+  <section class="lettre-zone" id="fin">
+    <div class="promesse" id="promesse">
+      <div class="kaaba">
+        <video muted loop playsinline preload="none" poster="media/kaaba-jour-poster.webp" aria-label="La Kaaba en plein jour, entourée de pèlerins sous leurs ombrelles" data-play="view">
+          <source src="media/kaaba-jour.mp4" type="video/mp4">
+        </video>
+        <canvas id="promesse-toile" aria-hidden="true" hidden></canvas>
+      </div>
+      <div class="promesse-voile" aria-hidden="true"></div>
+      <div class="promesse-texte">
+        <h2 class="promesse-ligne">Rafiq n'est pas une agence.</h2>
+        <p class="promesse-ligne">Aucune commission sur vos réservations.</p>
+        <p class="promesse-ligne">Vous réservez vous-même, au vrai prix.</p>
+      </div>
+      <div class="promesse-ombre" aria-hidden="true"></div>
+    </div>
+    <div class="promesse-course" aria-hidden="true"></div>
+
+    <form class="lettre" id="lettre-form" novalidate>
+      <h2>Écrire à Rafiq</h2>
+      <p class="lettre-intro">Dites-lui où vous en êtes. Il vous répond par e-mail, sous 3 jours maximum.</p>
+
+      <div class="lettre-corps">
+        <p>Salam Rafiq,</p>
+        <p>
+          je m'appelle
+          <label class="vh" for="f-prenom">Votre prénom</label>
+          <input class="blanc" id="f-prenom" name="prenom" type="text" autocomplete="given-name" placeholder="prénom" style="--w:8.5ch">
+          et nous serons
+          <label class="vh" for="f-nb">Nombre de voyageurs</label>
+          <input class="blanc" id="f-nb" name="voyageurs" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="2" style="--w:3ch">
+          à partir,
+          <label class="vh" for="f-quand">Période du voyage</label>
+          <span class="soude"><input class="blanc" id="f-quand" name="quand" type="text" placeholder="vers mars" style="--w:10ch">.</span>
+        </p>
+
+        <fieldset class="choix">
+          <legend class="vh">Où en sont vos réservations ?</legend>
+          <label><input type="radio" name="reservations" value="Vols et hôtels déjà réservés (formule Programme, 19 €)"><span>Nos vols et nos hôtels sont déjà réservés.<small>Formule Programme, 19 €</small></span></label>
+          <label><input type="radio" name="reservations" value="Rien n'est encore réservé (formule Voyage complet, 29 €)"><span>Rien n'est encore réservé.<small>Formule Voyage complet, 29 €</small></span></label>
+          <label><input type="radio" name="reservations" value="Ne sait pas encore"><span>Je ne sais pas encore.</span></label>
+        </fieldset>
+
+        <label class="vh" for="f-msg">Votre message</label>
+        <textarea class="blanc blanc-bloc" id="f-msg" name="message" rows="3" placeholder="Ce que j'aimerais savoir…"></textarea>
+
+        <p class="lettre-email">
+          <label for="f-email">Répondez-moi à</label>
+          <input class="blanc" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="vous@exemple.fr" aria-describedby="f-etat">
+        </p>
+      </div>
+
+      <!-- Piège à robots : champ laissé vide par les humains -->
+      <div class="piege" aria-hidden="true"><label>Adresse <input type="text" name="adresse" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="lettre-fin">
+        <button class="btn" type="submit">Envoyer à Rafiq</button>
+        <p class="lettre-etat" id="f-etat" role="status"></p>
+      </div>
+    </form>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <div class="wrap pied-grid">
+    <p class="brand brand-pied">
+      <span class="brand-ar" lang="ar" dir="rtl" aria-hidden="true">رفيق</span>
+      <span class="brand-fr">Rafiq Omra</span>
+    </p>
+    <p class="pied-texte">Rafiq Omra est un partenaire de voyage, pas une agence : vous réservez vous-même, sans commission. Les prix des vols et des hôtels sont donnés à titre indicatif et peuvent changer.</p>
+    <ul class="pied-liens">
+      <li><a href="/espace/">Mon espace</a></li>
+      <li><a href="mentions-legales.html">Mentions légales</a></li>
+      <li><a href="cgv.html">Conditions générales de vente</a></li>
+      <li><a href="confidentialite.html">Confidentialité</a></li>
+    </ul>
+  </div>
+</footer>
+
+<a class="dock" id="dock" href="#lettre-form">Écrire à Rafiq</a>
+
+<script src="scene.js" defer></script>
+<script src="journee.js" defer></script>
+<script src="promesse.js" defer></script>
+<script src="lettre.js" defer></script>
+<script src="main.js" defer></script>
+</body>
+</html>

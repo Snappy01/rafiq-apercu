@@ -1,0 +1,368 @@
+/* Rafiq Omra
+   Palette : le blanc de l'ihram, le vert du dôme de Médine, le rose de l'aube.
+   Chaque image est une fenêtre en arc, comme les arcades du Haram. */
+:root{
+  --ihram:#F8F9F5;
+  --papier:#FFFFFF;
+  --sauge:#E5EDE6;
+  --aube:#FBEEE3;
+  --aube-vive:#E9A77C;
+  --vert:#2C6152;
+  --vert-fonce:#234E42;
+  --encre:#16302A;
+  --pierre:#5A6D66;
+  --veine:#D5DED7;
+
+  --display:"Markazi Text","Amiri","Times New Roman",serif;
+  --texte:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  --bord:clamp(20px,4vw,56px);
+  --espace:clamp(4.5rem,9vw,8.5rem);
+
+  /* Arc brisé : la pointe garde sa proportion quelle que soit la hauteur de la fenêtre. */
+  --arc:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 400' preserveAspectRatio='none'%3E%3Cpath d='M0 400V70C0 38 24 17 50 0C76 17 100 38 100 70V400Z'/%3E%3C/svg%3E");
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ihram);color:var(--encre);font-family:var(--texte);font-size:1.0625rem;line-height:1.55}
+img,video{display:block;max-width:100%}
+h1,h2,h3,h4,p,ol,ul,figure,blockquote,fieldset{margin:0;padding:0}
+ol,ul{list-style:none}
+fieldset{border:0;min-width:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--vert);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--bord)}
+
+/* ---------- Fenêtre en arc ---------- */
+.arche{-webkit-mask:var(--arc) top center/100% auto no-repeat;mask:var(--arc) top center/100% auto no-repeat;background:var(--sauge);overflow:hidden}
+.arche>img,.arche>video{width:100%;height:100%;object-fit:cover}
+
+/* ---------- Boutons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 1.7rem;border:0;border-radius:12px;
+  background:var(--vert);color:#fff;font:600 1.0625rem/1 var(--texte);text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--vert-fonce)}
+.btn[disabled]{opacity:.6;cursor:progress}
+
+/* ---------- Marque ---------- */
+.brand{display:inline-flex;align-items:baseline;gap:.55rem;text-decoration:none}
+.brand-ar{font-family:var(--display);font-size:2.1rem;line-height:1;color:var(--vert)}
+.brand-fr{font-weight:600;letter-spacing:.01em}
+.quiet-link{font-size:.95rem;text-underline-offset:4px;text-decoration-thickness:1px;color:var(--pierre)}
+.quiet-link:hover{color:var(--encre)}
+
+/* ---------- Hero ---------- */
+.entree-contenu{padding:max(18px,env(safe-area-inset-top)) var(--bord) clamp(2.5rem,6vw,4rem)}
+.hero-barre{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.hero-grille{display:grid;gap:2.6rem;margin-top:2.4rem}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(3.3rem,13.5vw,4.6rem);line-height:.88;letter-spacing:-.015em;text-wrap:balance}
+.hero-sub{margin-top:1.4rem;max-width:34ch;font-size:1.1875rem;color:#34504A}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.3rem;margin-top:2rem}
+.hero-note{font-size:.95rem;color:var(--pierre)}
+.alcove{position:relative;isolation:isolate}
+.hero-fenetre .arche{aspect-ratio:9/14;background:#1B1A1C}
+.hero-fenetre .arche video{object-position:50% 50%}
+/* L'alcôve : un second arc, en retrait, donne de la profondeur à la fenêtre. */
+.alcove::before{content:"";position:absolute;z-index:-1;inset:0;transform:translate(-18px,18px);background:var(--sauge);
+  -webkit-mask:var(--arc) top center/100% auto no-repeat;mask:var(--arc) top center/100% auto no-repeat}
+.hero-fenetre figcaption{margin-top:calc(18px + .7rem);font-size:.9rem;color:var(--pierre);text-align:center}
+
+@media (min-width:900px){
+  .entree-contenu{display:flex;flex-direction:column;min-height:100svh;padding:clamp(22px,2.4vw,36px) clamp(28px,5vw,88px) clamp(22px,2.4vw,36px)}
+  .hero-grille{flex:1;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(2.5rem,5vw,6rem);width:100%;max-width:1360px;margin:1rem auto 0}
+  h1{font-size:clamp(4.4rem,8.2vw,8.6rem);max-width:10ch}
+  .hero-sub{font-size:1.3125rem;margin-top:2rem;max-width:36ch}
+  .hero-cta{margin-top:2.6rem}
+  .hero-fenetre{justify-self:end;margin-right:clamp(0px,2vw,40px)}
+  .hero-fenetre .arche{height:min(80svh,860px);min-height:480px;aspect-ratio:5/8}
+  .alcove::before{transform:translate(-34px,30px)}
+  .hero-fenetre figcaption{margin-top:calc(30px + .8rem)}
+}
+
+/* Une seule séquence au chargement : la fenêtre du hero apparaît et l'image se pose */
+@media (prefers-reduced-motion:no-preference){
+  .hero-fenetre .arche{animation:paraitre 1.4s ease-out .1s both}
+  .hero-fenetre .arche video{animation:poser 2.4s cubic-bezier(.2,.7,.1,1) .1s both}
+  .alcove::before{animation:paraitre 1.4s ease-out both}
+  @keyframes paraitre{from{opacity:0}to{opacity:1}}
+  @keyframes poser{from{transform:scale(1.09)}to{transform:scale(1)}}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .dock{transition:none !important}
+}
+
+/* ---------- Scènes 1 et 2 : l'entrée et le tawaf ----------
+   Actives seulement quand scene.js pose la classe « scene » sur <html>.
+   La section est haute ; son contenu reste figé à l'écran pendant qu'on la traverse. */
+.scene .entree{height:520vh;height:calc(100lvh + 420vh)}
+.scene .entree-fixe{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--ihram)}
+.scene .entree-contenu{height:100vh;height:100svh;min-height:0;will-change:opacity}
+.scene .hero-texte,.scene .hero-barre{will-change:transform}
+[hidden]{display:none!important}
+.toile{position:absolute;inset:0;z-index:2;opacity:0;will-change:clip-path,opacity;pointer-events:none}
+.toile canvas{display:block;width:100%;height:100%}
+.toile-aube{position:absolute;inset:0;opacity:0;background:linear-gradient(to top,#F3E4E6 0%,#F3E4E6 var(--a1,0%),rgba(243,228,230,0) var(--a2,0%))}
+.toile-voile{position:absolute;inset:0;opacity:0;background:linear-gradient(to bottom,rgba(6,12,25,.9) 0%,rgba(6,12,25,.66) 26%,rgba(6,12,25,0) 58%)}
+.recit{position:absolute;inset:0;z-index:3;pointer-events:none}
+.recit-ligne{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 13vh);width:86vw;transform:translate(-50%,var(--dy,0px));opacity:0;text-align:center;color:#fff;
+  font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,11vw,3.6rem);line-height:.95;letter-spacing:-.01em;text-wrap:balance;text-shadow:0 2px 34px rgba(4,9,20,.6);will-change:transform,opacity}
+.tours{position:absolute;z-index:3;left:50%;top:calc(env(safe-area-inset-top) + 20px);transform:translateX(-50%);display:flex;align-items:center;gap:.6rem;opacity:0;color:#fff;
+  font:500 .95rem/1 var(--texte);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+.tours svg{width:34px;height:34px}
+.tours-piste{fill:none;stroke:rgba(255,255,255,.38);stroke-width:1.2}
+.tours-kaaba{fill:#fff}
+.tours-point{fill:var(--aube-vive)}
+/* Écran large : l'image couvre tout, les phrases se rangent à droite de la Kaaba */
+@media (orientation:landscape){
+  .toile-voile{background:linear-gradient(to left,rgba(6,12,25,.86) 0%,rgba(6,12,25,.66) 26%,rgba(6,12,25,0) 56%)}
+  .recit-ligne{left:auto;right:clamp(24px,5vw,88px);top:46%;width:min(31vw,520px);transform:translateY(calc(-50% + var(--dy,0px)));text-align:left;font-size:clamp(2.2rem,4.3vw,4.8rem);line-height:1}
+  .tours{top:auto;left:clamp(24px,5vw,88px);bottom:clamp(22px,4vh,44px);transform:none;gap:.7rem;padding:.4rem 1.1rem .4rem .45rem;border-radius:999px;background:rgba(6,12,25,.58);font-size:1rem}
+  .tours svg{width:40px;height:40px}
+}
+@media (orientation:landscape) and (max-width:899px){
+  .tours{bottom:88px}
+}
+
+
+/* ---------- Titres de section ---------- */
+main h2{font-family:var(--display);font-weight:400;font-size:clamp(2.8rem,5.4vw,4.4rem);line-height:.92;letter-spacing:-.012em;text-wrap:balance}
+.section-sub{margin-top:1rem;max-width:46ch;font-size:1.125rem;color:var(--pierre)}
+
+/* ---------- Les cinq prières ---------- */
+.prieres{background:var(--sauge);padding-block:var(--espace)}
+.arcade{display:flex;gap:clamp(14px,2.2vw,34px);margin-top:clamp(2.4rem,5vw,4rem);padding-inline:var(--bord);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--bord);scrollbar-width:none}
+.arcade::-webkit-scrollbar{display:none}
+.priere{flex:0 0 62vw;max-width:300px;scroll-snap-align:start}
+.priere .arche{aspect-ratio:3/5;background:#CAD8CD}
+.priere-ar{margin-top:1.1rem;text-align:left;font-family:var(--display);font-size:1.6rem;line-height:1;color:var(--vert)}
+.priere h3{font-family:var(--display);font-weight:400;font-size:2.5rem;line-height:1}
+.priere-lieu{margin-top:.5rem;font-size:.9rem;color:var(--pierre)}
+.priere-dit{margin-top:.2rem;max-width:24ch}
+
+@media (min-width:900px){
+  .arcade{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:1240px;margin-inline:auto;overflow:visible}
+  .priere{max-width:none}
+}
+
+/* ---------- L'offre ---------- */
+/* ---------- Scène 3 : la journée qui passe ----------
+   Active quand journee.js pose la classe « scene-jour » sur <html>. La section reste figée à l'écran ;
+   le script fait changer le ciel (--ciel) et la couleur du texte (--plume…) de l'aube à la nuit. */
+.scene-jour .prieres{padding:0;height:540vh;height:calc(100lvh + 440vh);background:none}
+/* La section suivante monte pendant que l'aube finit de se lever sur la scène */
+.scene-jour .exemple{position:relative;z-index:5;margin-top:-50vh}
+/* Et la scène des prières monte dans l'aube qui clôt le tawaf (même couleur : son bord ne se voit pas) */
+.scene.scene-jour .prieres{position:relative;z-index:5;margin-top:-35vh}
+.scene-jour .jour-fixe{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--ciel,#F3E4E6);color:var(--plume,var(--encre))}
+.scene-jour .jour-cadre{--ah:min(44svh,440px);--aw:calc(var(--ah)*.6);position:relative;display:flex;flex-direction:column;height:100vh;height:100svh}
+.scene-jour .prieres-tete{flex:none;padding-top:calc(env(safe-area-inset-top) + 5.5vh);text-align:center}
+.scene-jour .prieres h2{font-size:clamp(2.1rem,8.6vw,2.8rem);color:var(--plume,var(--encre))}
+.scene-jour .prieres .section-sub{margin-inline:auto;color:var(--plume2,var(--pierre))}
+.scene-jour .arcade{position:relative;flex:none;display:block;width:var(--aw);height:var(--ah);margin:clamp(1.1rem,3.2vh,2.2rem) auto 0;padding:0;overflow:visible}
+.scene-jour .priere{position:absolute;inset:0 auto auto 0;width:100%;max-width:none;flex:none}
+.scene-jour .priere .arche{width:100%;height:var(--ah);aspect-ratio:auto;will-change:opacity}
+.scene-jour .priere .arche img{will-change:transform}
+.scene-jour .priere-texte{position:absolute;top:var(--ah);left:50%;width:86vw;transform:translate(-50%,var(--dy,0px));text-align:center;will-change:transform,opacity}
+.scene-jour .priere-ar{text-align:center;color:var(--plume-ar,var(--vert))}
+.scene-jour .priere h3,.scene-jour .priere-dit{color:var(--plume,var(--encre))}
+.scene-jour .priere-lieu{color:var(--plume2,var(--pierre))}
+.scene-jour .priere-dit{max-width:none}
+.soleil{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.soleil-piste{fill:none;stroke:var(--plume,var(--encre));stroke-opacity:.16;stroke-width:1}
+.soleil-trace{fill:none;stroke:var(--aube-vive);stroke-width:1.5;stroke-linecap:round}
+.soleil-astre{fill:var(--aube-vive)}
+.soleil-halo{fill:var(--aube-vive);opacity:.22}
+@media (max-height:700px){
+  .scene-jour .prieres .section-sub{display:none}
+}
+/* Écran large : les cinq fenêtres défilent à l'horizontale, celle du milieu au premier plan */
+@media (orientation:landscape){
+  .scene-jour .jour-cadre{--ah:min(56vh,600px);--pas:clamp(70px,9vw,150px)}
+  .scene-jour .prieres-tete{padding-top:5vh;text-align:left}
+  .scene-jour .prieres h2{font-size:clamp(2.4rem,4.2vw,3.8rem)}
+  .scene-jour .prieres .section-sub{display:block;margin-inline:0}
+  .scene-jour .arcade{display:flex;gap:var(--pas);width:max-content;height:auto;margin:4vh 0 0 calc(50% - var(--aw)/2);will-change:transform}
+  .scene-jour .priere{position:relative;inset:auto;flex:0 0 var(--aw);width:var(--aw);transform-origin:50% calc(var(--ah)*.5);will-change:transform,opacity}
+  .scene-jour .priere-texte{position:static;width:auto;transform:none;text-align:left}
+  .scene-jour .priere-ar{text-align:left;font-size:1.9rem}
+  .scene-jour .priere h3{font-size:3rem}
+  .scene-jour .priere-dit{max-width:24ch}
+  .soleil{display:none}
+}
+
+.offre{padding-block:var(--espace)}
+.offre-grid{display:grid;gap:3.5rem}
+.offre-dit p{margin-top:1.2rem;max-width:44ch;font-size:1.1875rem;color:#34504A}
+.formules{border-top:1px solid var(--encre)}
+.formule{display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:start;padding-block:1.5rem;border-bottom:1px solid var(--veine)}
+.formule h3{font-family:var(--display);font-weight:500;font-size:2rem;line-height:1}
+.formule-quoi p{margin-top:.55rem;max-width:46ch;color:#34504A}
+.prix{font-family:var(--display);white-space:nowrap;text-align:right;line-height:1}
+.prix-now{display:block;font-size:2.9rem;color:var(--vert)}
+.prix s{font-size:1.25rem;color:var(--pierre)}
+.formules-note{margin-top:1rem;font-size:.95rem;color:var(--pierre)}
+
+/* ---------- L'exemple ---------- */
+.exemple{padding-block:0 var(--espace)}
+.exemple-grid{display:grid;gap:3rem}
+.jour{margin-top:2.2rem;border-top:1px solid var(--encre)}
+.jour li{display:grid;grid-template-columns:5.2rem 1fr;gap:1rem;padding-block:1.05rem;border-bottom:1px solid var(--veine)}
+.jour-h{font-family:var(--display);font-size:1.5rem;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--vert)}
+.jour h3{font:600 1.0625rem/1.35 var(--texte)}
+.jour p{margin-top:.2rem;color:#34504A;max-width:52ch}
+.exemple-photo{width:min(100%,340px);margin-inline:auto}
+.exemple-photo .arche{aspect-ratio:3/5}
+.exemple-photo figcaption{margin-top:.7rem;font-size:.9rem;color:var(--pierre);text-align:center}
+
+@media (min-width:900px){
+  .offre-grid{grid-template-columns:5fr 6fr;gap:clamp(3rem,7vw,7rem);align-items:start}
+  .exemple-grid{grid-template-columns:7fr 4fr;gap:clamp(3rem,7vw,7rem);align-items:center}
+  .jour li{grid-template-columns:6.5rem 1fr}
+  .exemple-photo{width:100%;max-width:360px;justify-self:end}
+}
+
+/* ---------- Hadith ---------- */
+.hadith{background:linear-gradient(to bottom,var(--ihram),var(--aube) 30%);padding:clamp(4rem,8vw,7rem) var(--bord);text-align:center}
+.hadith-ar{max-width:22em;margin-inline:auto;font-family:var(--display);font-size:clamp(1.9rem,4.4vw,3.1rem);line-height:1.75;color:var(--encre)}
+.hadith blockquote{margin:1.2rem auto 0;max-width:52ch;font-size:1.0625rem;font-style:italic;color:#4A5B55}
+.hadith figcaption{margin-top:.7rem;font-size:.9rem;color:var(--pierre)}
+
+/* ---------- La lettre ---------- */
+.lettre-zone{position:relative;background:var(--ihram);padding-bottom:var(--espace)}
+/* Scène 4. Sans script : un bloc simple, les trois phrases puis la vidéo dans sa fenêtre (téléphone) ou par-dessus la vidéo (écran large). */
+.promesse{position:relative;z-index:0;display:flex;flex-direction:column;padding:clamp(3rem,9vw,5rem) var(--bord) 0;background:var(--ihram)}
+.promesse-texte{position:relative;z-index:2;order:-1;display:grid;gap:.6rem}
+.promesse-ligne{font-family:var(--display);font-weight:400;font-size:clamp(2rem,8vw,2.6rem);line-height:.95;letter-spacing:-.012em;color:var(--encre)}
+.kaaba{position:relative;margin-top:2rem;height:min(100vw,62svh);overflow:hidden;background:#E9E2D2;-webkit-mask:var(--arc) top center/100% auto no-repeat;mask:var(--arc) top center/100% auto no-repeat}
+.kaaba video,.kaaba canvas{position:absolute;inset:0;width:100%;height:100%}
+.kaaba video{object-fit:cover;object-position:28% 50%}
+.promesse-voile,.promesse-ombre,.promesse-course{display:none}
+.promesse::before{content:"";position:absolute;z-index:1;inset:0 0 auto 0;height:36%;background:linear-gradient(to bottom,var(--aube),rgba(251,238,227,0));opacity:var(--raccord,1);pointer-events:none}
+.mot{display:inline-block;will-change:transform,opacity}
+@media (orientation:landscape){
+  .promesse{display:block;height:clamp(420px,56vw,88svh);padding:0;overflow:hidden;background:#E9E2D2}
+  .kaaba{position:absolute;inset:0;height:auto;margin:0;-webkit-mask:none;mask:none}
+  .kaaba video{object-position:30% 50%}
+  .promesse-voile{display:block;position:absolute;inset:0;background:linear-gradient(to left,rgba(6,12,25,.86) 0%,rgba(6,12,25,.6) 30%,rgba(6,12,25,0) 60%)}
+  .promesse-texte{position:absolute;right:clamp(24px,5vw,88px);top:50%;width:30vw;transform:translateY(-50%);gap:1rem}
+  .promesse-ligne{color:#fff;font-size:clamp(1.7rem,2.9vw,3rem)}
+}
+/* Scène 4 active : la scène reste figée derrière tout ce qui suit dans la section, lettre comprise */
+.scene-promesse .lettre-zone{display:flow-root;padding-bottom:0;background:#0B1322}
+.scene-promesse .promesse{position:sticky;top:0;height:100vh;height:100lvh;padding-top:calc(env(safe-area-inset-top) + 8vh);padding-bottom:calc(100lvh - 100svh + 92px);overflow:hidden}
+.scene-promesse .promesse-course{display:block;height:270vh}
+.scene-promesse .promesse-texte{--pt:clamp(3rem,14.6vw,4.4rem);flex:none;height:calc(var(--pt)*2.85);align-items:start}
+.scene-promesse .promesse-ligne{grid-area:1/1;font-size:var(--pt);line-height:.92;will-change:transform,opacity}
+.scene-promesse .kaaba{flex:0 1 112vw;min-height:0;height:auto;margin-top:auto}
+.scene-promesse .promesse-ombre{display:block;position:absolute;inset:0;background:rgb(6,12,25);opacity:0;pointer-events:none}
+.scene-promesse .lettre{z-index:1;margin-top:0;margin-bottom:var(--espace)}
+@media (orientation:landscape){
+  .scene-promesse .promesse{padding:0}
+  .scene-promesse .promesse-texte{--pt:clamp(2.6rem,4.9vw,5.6rem);height:auto;align-items:center}
+  .scene-promesse .kaaba{flex:none;margin:0}
+}
+.lettre{position:relative;scroll-margin-top:clamp(1.5rem,6vh,4rem);width:min(100% - 2 * var(--bord),44rem);margin:-4.5rem auto 0;padding:clamp(1.6rem,5vw,3.4rem);background:var(--papier);color:var(--encre);border-radius:6px;box-shadow:0 30px 70px -40px rgba(22,48,42,.45)}
+.lettre h2{font-size:clamp(2.8rem,6vw,3.8rem)}
+.lettre-intro{margin-top:.7rem;color:var(--pierre);max-width:42ch}
+.lettre-corps{margin-top:2rem;font-family:var(--display);font-size:clamp(1.6rem,3.6vw,1.85rem);line-height:1.75}
+.lettre-corps>p+p{margin-top:.2rem}
+.blanc{width:var(--w,100%);max-width:100%;padding:0 .15em;border:0;border-bottom:1.5px solid #9FB1A9;border-radius:0;background:none;color:var(--vert);font:inherit;line-height:1.3;text-align:center}
+.soude{white-space:nowrap}
+.blanc::placeholder{color:#93A39C;opacity:1}
+.blanc:focus{outline:0;border-bottom-color:var(--vert);box-shadow:0 2px 0 var(--vert)}
+.blanc[aria-invalid="true"]{border-bottom-color:#B3261E;box-shadow:0 2px 0 #B3261E}
+.blanc-bloc{display:block;width:100%;margin-top:1.4rem;padding:.3em 0;text-align:left;resize:vertical;min-height:4.5em;line-height:1.5;border:0;border-bottom:1.5px solid #9FB1A9;
+  background-image:linear-gradient(to bottom,transparent calc(1.5em - 1px),var(--veine) calc(1.5em - 1px),var(--veine) 1.5em);background-size:100% 1.5em;background-position:0 .3em;background-attachment:local}
+.choix{display:grid;gap:.1rem;margin-top:1.2rem}
+.choix label{display:grid;grid-template-columns:auto 1fr;gap:.8rem;align-items:start;padding:.3rem 0;cursor:pointer;line-height:1.25}
+.choix input{appearance:none;-webkit-appearance:none;width:1.05em;height:1.05em;margin:.12em 0 0;border:1.5px solid #9FB1A9;border-radius:50%;background:none;cursor:pointer;display:grid;place-content:center;font:inherit}
+.choix input::before{content:"";width:.55em;height:.55em;border-radius:50%;background:var(--vert);transform:scale(0);transition:transform .15s}
+.choix input:checked{border-color:var(--vert)}
+.choix input:checked::before{transform:scale(1)}
+.choix small{display:none;font:400 .9rem/1.4 var(--texte);color:var(--pierre)}
+.choix input:checked+span small{display:block;margin-top:.2rem}
+.lettre-email{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .5em;margin-top:1.4rem}
+.lettre-email .blanc{flex:1 1 14ch;text-align:left}
+.piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lettre-fin{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem;margin-top:2.2rem}
+.lettre-etat{flex:1 1 16rem;font-size:1rem;color:var(--pierre)}
+.lettre-etat.is-erreur{color:#B3261E}
+.lettre-etat.is-ok{color:var(--vert);font-weight:600}
+
+@media (min-width:900px){
+  .lettre{margin-top:-10rem}
+}
+
+/* Scène 5 : la salutation se trace, puis le reste de la lettre apparaît */
+.salut-c{display:inline-block;white-space:pre}
+.lettre-vive .salut-c{clip-path:inset(-20% 100% -20% -10%)}
+.lettre-vive .lettre-corps>*:not(.salut),.lettre-vive .lettre-fin{opacity:0}
+.lettre-vive .est-ecrite .salut-c{animation:encre .2s cubic-bezier(.3,0,.3,1) var(--t,0ms) forwards}
+.lettre-vive .est-ecrite .lettre-corps>*:not(.salut),.lettre-vive .est-ecrite .lettre-fin{opacity:1;transition:opacity .6s ease calc(var(--salut,900ms) + var(--r,0ms))}
+.lettre-vive .lettre-corps>:nth-child(3){--r:110ms}
+.lettre-vive .lettre-corps>:nth-child(n+4){--r:220ms}
+.lettre-vive .lettre-fin{--r:330ms}
+@keyframes encre{to{clip-path:inset(-20% -10% -20% -10%)}}
+
+/* À l'envoi : trois volets, le haut se rabat, puis le milieu ; le paquet montre son dos et s'envole */
+.pli{position:absolute;z-index:3;perspective:1700px;perspective-origin:50% 84%;pointer-events:none}
+.pli-vol,.pli-volet{transform-style:preserve-3d}
+.pli-vol{position:absolute;inset:0;transform-origin:50% 83.33%;will-change:transform,opacity}
+.pli-volet{position:absolute;left:0;right:0}
+.pli-c{bottom:0}
+.pli-b,.pli-a{bottom:100%;transform-origin:50% 100%;will-change:transform}
+.pli-face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.pli-devant{overflow:hidden;background:var(--papier)}
+.pli-devant-0{border-radius:6px 6px 0 0}
+.pli-devant-2{border-radius:0 0 6px 6px;box-shadow:0 30px 70px -40px rgba(22,48,42,.45)}
+.pli .pli-copie{position:absolute;left:0;margin:0;border-radius:0;box-shadow:none;opacity:1}
+.pli .pli-copie *{animation:none!important;transition:none!important}
+.pli .salut-c{clip-path:none}
+.pli-ombre{position:absolute;inset:0;background:#16302A;opacity:0;pointer-events:none}
+.pli-dos{transform:rotateX(180deg);border-radius:6px;background:linear-gradient(to bottom,#F1F4EE,#fff 60%);box-shadow:inset 0 0 0 1px rgba(22,48,42,.06)}
+.pli-adresse{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;font-family:var(--display);color:var(--encre)}
+.pli-pour{font-size:clamp(2rem,6vw,2.8rem);line-height:1}
+.pli-ar{font-size:2rem;line-height:1;color:var(--vert)}
+.lettre.est-pliee,.lettre.est-partie{visibility:hidden}
+
+/* Ce qui reste une fois la lettre partie : un mot, devant la Kaaba */
+.partie{position:absolute;inset:0;visibility:visible}
+.partie-contenu{position:sticky;top:calc(env(safe-area-inset-top) + 7vh);padding:0 .5rem 3rem;text-align:center;color:#fff;animation:paraitre .7s ease both}
+.partie-contenu:focus{outline:0}
+.partie-titre{font-family:var(--display);font-size:clamp(2.8rem,6vw,4rem);line-height:.95;text-wrap:balance}
+.partie-detail{margin:.9rem auto 0;max-width:34ch;color:#DCE4EA}
+.partie-encore{margin-top:1.8rem;min-height:48px;padding:0 1.3rem;border:1.5px solid rgba(255,255,255,.7);border-radius:12px;background:none;color:#fff;font:600 1rem/1 var(--texte);cursor:pointer}
+.partie-encore:hover{background:rgba(255,255,255,.14)}
+.partie-encore:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.lettre-partie .promesse-ombre{opacity:.66!important;transition:opacity .7s ease}
+@media (orientation:landscape){ .partie-contenu{top:24vh} }
+@keyframes paraitre{from{opacity:0;transform:translateY(10px)}}
+
+/* Le fondu qui accompagne le bouton « Écrire à Rafiq » quand la lettre est loin */
+.passage{position:fixed;inset:0;z-index:40;background:var(--ihram);opacity:0;transition:opacity .5s ease;pointer-events:none}
+.passage.is-on{opacity:1;transition-duration:.24s}
+.lettre:focus{outline:0}
+
+/* ---------- Pied ---------- */
+.pied{background:var(--encre);color:#BCCDC5;padding-block:3rem calc(3rem + env(safe-area-inset-bottom))}
+.pied-grid{display:grid;gap:1.4rem}
+.brand-pied{color:#fff}
+.brand-pied .brand-ar{color:var(--aube-vive)}
+.pied-texte{max-width:62ch;font-size:.95rem}
+.pied-liens{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;font-size:.95rem}
+.pied-liens a{text-underline-offset:4px;text-decoration-thickness:1px}
+.pied-liens a:hover{color:#fff}
+@media (max-width:899px){.pied{padding-bottom:calc(6rem + env(safe-area-inset-bottom))}}
+
+/* ---------- Bouton qui suit ---------- */
+.dock{position:fixed;z-index:20;left:var(--bord);right:var(--bord);bottom:calc(14px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:var(--vert);color:#fff;
+  font:600 1.0625rem/1 var(--texte);text-decoration:none;box-shadow:0 14px 34px -12px rgba(22,48,42,.55);
+  transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.1,1),visibility 0s .35s}
+.dock.is-on{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.7,.1,1),visibility 0s}
+.dock:hover{background:var(--vert-fonce)}
+@media (min-width:900px){
+  .dock{left:auto;right:clamp(20px,2.4vw,40px);top:clamp(16px,2vw,28px);bottom:auto;min-height:48px;padding:0 1.4rem;transform:translateY(calc(-100% - 40px))}
+}
