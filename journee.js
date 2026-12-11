@@ -41,7 +41,7 @@
   /* Après Isha : la nuit, puis l'aube du lendemain, jusqu'au fond clair de la section qui suit (« Un premier jour, par exemple »).
      0 = nuit d'Isha, 1 = jour levé. */
   var AUBE = [[0, [13, 23, 43]], [0.3, [13, 23, 43]], [0.56, [104, 96, 126]], [0.8, [243, 228, 230]], [1, [248, 249, 245]]];
-  var AUBE_DE = 0.8, AUBE_A = 0.905;
+  var AUBE_DE = 0.785, AUBE_A = 0.865;
 
   /* ---------- Outils ---------- */
   function borne(v, a, b) { a = a || 0; b = b === undefined ? 1 : b; return v < a ? a : v > b ? b : v; }
